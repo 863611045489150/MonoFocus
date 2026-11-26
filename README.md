@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="monofocus-logo.svg" width="120" alt="MonoFocus logo">
+  <img src="monofocus-icon.svg" width="120" alt="MonoFocus logo">
 </p>
 
 <h1 align="center">MonoFocus</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/863611045489150/MonoFocus/actions/workflows/android.yml"><img src="https://github.com/863611045489150/MonoFocus/actions/workflows/android.yml/badge.svg" alt="Android CI"></a>
+  <a href="https://github.com/863611045489150/MonoFocus/actions/workflows/android.yml"><img src="https://img.shields.io/github/actions/workflow/status/863611045489150/MonoFocus/android.yml?style=flat&color=000000&logo=githubactions&logoColor=white&label=CI" alt="Android CI"></a>
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-000000?style=flat&logo=android&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/Version-4.3.0-000000?style=flat" alt="Version">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-000000?style=flat" alt="License"></a>
@@ -75,7 +75,7 @@ cd MonoFocus
 ./gradlew assembleDebug
 ```
 
-The APK appears in `Reef/build/outputs/apk/debug/`.
+The APK appears in `app/build/outputs/apk/debug/`.
 
 ---
 

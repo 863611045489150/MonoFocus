@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer eye outline -->
+    <path
+        android:pathData="M 24,54 Q 54,24 84,54 Q 54,84 24,54 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+
+    <!-- Outer iris circle -->
+    <path
+        android:pathData="M 40.22,54 A 13.78,13.78 0 1,0 67.78,54 A 13.78,13.78 0 1,0 40.22,54 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Inner pupil circle -->
+    <path
+        android:pathData="M 47.78,54 A 6.22,6.22 0 1,0 60.22,54 A 6.22,6.22 0 1,0 47.78,54 Z"
+        android:fillColor="#000000" />
+
+    <!-- Center reflection circle -->
+    <path
+        android:pathData="M 52.22,54 A 1.78,1.78 0 1,0 55.78,54 A 1.78,1.78 0 1,0 52.22,54 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

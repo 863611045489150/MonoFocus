@@ -52,7 +52,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Running app assemble check..."
-& .\gradlew --no-daemon :Reef:assembleDebug
+& .\gradlew --no-daemon :app:assembleDebug
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }

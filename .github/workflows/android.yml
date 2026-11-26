@@ -38,8 +38,8 @@ jobs:
       - name: Prepare APKs
         run: |
           mkdir -p release-apks
-          cp Reef/build/outputs/apk/debug/Reef-debug.apk release-apks/MonoFocus-v4.3.0-debug.apk || cp Reef/build/outputs/apk/debug/*.apk release-apks/MonoFocus-v4.3.0-debug.apk
-          cp Reef/build/outputs/apk/release/Reef-release-unsigned.apk release-apks/MonoFocus-v4.3.0-release-unsigned.apk || cp Reef/build/outputs/apk/release/*.apk release-apks/MonoFocus-v4.3.0-release.apk
+          find app/build/outputs/apk/debug/ -name "*.apk" -exec cp {} release-apks/MonoFocus-v4.3.0-debug.apk \;
+          find app/build/outputs/apk/release/ -name "*.apk" -exec cp {} release-apks/MonoFocus-v4.3.0-release-unsigned.apk \;
 
       - name: Upload debug apks artifact
         uses: actions/upload-artifact@v4
@@ -61,7 +61,7 @@ jobs:
         with:
           tag_name: v4.3.0
           name: "MonoFocus v4.3.0"
-          body: "Official v4.3.0 build of MonoFocus with minimalist logo, adaptive icons, and Pomodoro focus tools."
+          body: "Official v4.3.0 build of MonoFocus with monochromatic logo, adaptive icons, and Pomodoro focus tools."
           files: release-apks/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

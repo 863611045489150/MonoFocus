@@ -9,5 +9,5 @@
 
 ---
 
-Thank you for choosing Reef. We welcome your feedback and suggestions
+Thank you for choosing MonoFocus. We welcome your feedback and suggestions
 through GitHub issues!

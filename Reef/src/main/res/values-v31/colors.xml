@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-
-    <color name="ic_launcher_background">#000000</color>
-    <color name="ic_launcher_1">@android:color/system_accent3_400</color>
-    <color name="ic_launcher_2">@android:color/system_accent1_500</color>
-
-</resources>

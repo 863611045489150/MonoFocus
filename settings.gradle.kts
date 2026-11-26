@@ -24,7 +24,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Reef"
-include(":Reef")
-include(":appintro")
+rootProject.name = "MonoFocus"
+include(":app")
 include(":appintro")
