@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,16 +35,33 @@ jobs:
       - name: Build with gradle
         run: ./gradlew clean assemble --no-daemon
 
-      - name: Upload debug apks
+      - name: Prepare APKs
+        run: |
+          mkdir -p release-apks
+          cp Reef/build/outputs/apk/debug/Reef-debug.apk release-apks/MonoFocus-v4.3.0-debug.apk || cp Reef/build/outputs/apk/debug/*.apk release-apks/MonoFocus-v4.3.0-debug.apk
+          cp Reef/build/outputs/apk/release/Reef-release-unsigned.apk release-apks/MonoFocus-v4.3.0-release-unsigned.apk || cp Reef/build/outputs/apk/release/*.apk release-apks/MonoFocus-v4.3.0-release.apk
+
+      - name: Upload debug apks artifact
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: app-debug
-          path: Reef/build/outputs/apk/debug
+          path: release-apks/MonoFocus-v4.3.0-debug.apk
 
-      - name: Upload release apks
+      - name: Upload release apks artifact
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: app-release
-          path: Reef/build/outputs/apk/release
+          path: release-apks/MonoFocus-v4.3.0-release-unsigned.apk
+
+      - name: Publish direct APKs to GitHub Release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v4.3.0
+          name: "MonoFocus v4.3.0"
+          body: "Official v4.3.0 build of MonoFocus with minimalist logo, adaptive icons, and Pomodoro focus tools."
+          files: release-apks/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
